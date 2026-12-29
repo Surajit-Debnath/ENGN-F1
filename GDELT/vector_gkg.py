@@ -16,6 +16,7 @@ db = sqlite3.connect(ROOT / "gkg_minilm.db", timeout=30)
 db.enable_load_extension(True)
 sqlite_vec.load(db)
 db.enable_load_extension(False)
+#WAL helps to read and wright concurrently
 db.executescript("""
 PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS batches(stamp TEXT PRIMARY KEY, added INTEGER);
